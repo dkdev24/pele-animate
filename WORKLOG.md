@@ -575,3 +575,16 @@ Same Search Console "duplicate without user-selected canonical" issue as danielk
 ### Status
 
 `pnpm test` green (check-docs 36 fences/34 files, smoke 6 fixtures/22 hooks, 0 problems); site build green (42 pages, 0 problems). No version bump, no publish.
+
+## Site: security bump — dompurify 3.5.0 (no release)
+
+**Date:** 2026-12-07
+
+### Changes
+
+- pnpm-workspace.yaml overrides `dompurify: 3.5.0` (transitive dep via mermaid ^12.2.0 in site); closes Dependabot alerts #5 (high, CVE-2026-144292) and #4 (medium, CVE-2026-140391). Commit `965bf06` pushed per Daniel's approval ("3.5.0으로 고정해서 패치해줘"); main = production deploy → Cloudflare Pages, site 200.
+- deepmerge #1 (low) has no patched version, left open.
+
+### Status
+
+`pnpm test` green (check-docs 36 fences/34 files, smoke 6 fixtures/22 hooks, 0 problems); site build green (42 pages, 0 problems). No version bump, no publish. Notes: pnpm-workspace.yaml overrides must be top-level — the `pnpm:`-nested form is silently ignored by pnpm 10.13.1 (first attempt did nothing); the lockfile rewrite hit EPERM chown on gid 65534 (fix `chown 0:0 pnpm-lock.yaml`).
