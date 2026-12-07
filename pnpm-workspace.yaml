@@ -1,3 +1,6 @@
 packages:
   - '.'
   - 'site'
+
+overrides:
+  dompurify: 3.5.0
