@@ -9,7 +9,7 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 // `%% pa: 1=A,B 2=C 3=A>B` pins nodes to steps (1-based); `X>Y` pins the edge from X to Y. Returns Map(nodeId or 'X>Y' -> level).
 // Everything else keeps its BFS level.
 export function parseOrder(source = '') {
-  const m = source.match(/^[ \t]*%%[ \t]*pa:[ \t]*(.+)$/m);
+  const m = source.match(/^[ \t]*%%[ \t]*pa:[ \t]*(\S.*)$/m);
   const levels = new Map();
   for (const [, step, ids] of (m?.[1] ?? '').matchAll(/(?<!\d)(\d+)\s*=\s*(\S+)/g))
     for (const id of ids.split(',')) levels.set(id.trim(), Number(step) - 1);
