@@ -6,3 +6,5 @@ overrides:
   dompurify: 3.5.0
   # vite 8.3.5 pinned transitively (CVE-2026-140097, Dependabot #6).
   vite: ^8.3.7
+  # es-toolkit pinned transitively via mermaid (CVE-2026-144776, Dependabot #7).
+  es-toolkit: ^1.53.1
